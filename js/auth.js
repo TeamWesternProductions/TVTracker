@@ -8,6 +8,8 @@ const SESSION_CACHE_MS = 3000;
 
 async function getCurrentUser() {
   if (typeof supabaseClient === 'undefined') return null;
+  if (typeof SUPABASE_READY !== 'undefined') await SUPABASE_READY;
+  if (typeof SUPABASE_CONFIG !== 'undefined' && SUPABASE_CONFIG.reachable === false) return null;
   if (cachedSessionUser && Date.now() - sessionCacheTime < SESSION_CACHE_MS) return cachedSessionUser;
   try {
     const { data } = await supabaseClient.auth.getSession();

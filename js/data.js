@@ -26,6 +26,8 @@ function initSupabase() {
 // ===== Helpers =====
 async function getUserId() {
   if (typeof supabaseClient === 'undefined') return null;
+  if (typeof SUPABASE_READY !== 'undefined') await SUPABASE_READY;
+  if (typeof SUPABASE_CONFIG !== 'undefined' && SUPABASE_CONFIG.reachable === false) return null;
   try {
     const { data } = await supabaseClient.auth.getSession();
     return data.session?.user?.id || null;
@@ -459,4 +461,12 @@ function deleteShowLocal(id) {
   saveTrackerLocal(tracker);
 }
 
-initSupabase();
+async function initDataLayer() {
+  if (typeof SUPABASE_READY !== 'undefined') await SUPABASE_READY;
+  if (typeof SUPABASE_CONFIG !== 'undefined' && SUPABASE_CONFIG.reachable === false) {
+    console.log('Supabase unreachable, using localStorage fallback');
+    return;
+  }
+  initSupabase();
+}
+initDataLayer();

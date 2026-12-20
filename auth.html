@@ -136,7 +136,7 @@
 
   <div class="toast-container" id="toastContainer"></div>
 
-  <script src="js/config.js"></script>
+  <script src="js/config.js?v=9"></script>
   <script src="js/legal.js"></script>
   <script>
     let isRecoveryMode = false;
@@ -183,13 +183,19 @@
       btn.textContent = 'Logging in...';
       btn.disabled = true;
 
-      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      let result;
+      try {
+        result = await supabaseClient.auth.signInWithPassword({ email, password });
+      } catch (err) {
+        result = { error: err };
+      }
+      const { data, error } = result;
 
       btn.textContent = 'Log In';
       btn.disabled = false;
 
       if (error) {
-        errorEl.textContent = error.message;
+        errorEl.textContent = supabaseErrorText(error);
         return;
       }
       window.location.href = 'tracker.html';
@@ -229,13 +235,19 @@
       btn.textContent = 'Updating password...';
       btn.disabled = true;
 
-      const { data, error } = await supabaseClient.auth.updateUser({ password });
+      let result;
+      try {
+        result = await supabaseClient.auth.updateUser({ password });
+      } catch (err) {
+        result = { error: err };
+      }
+      const { data, error } = result;
 
       btn.textContent = 'Update Password';
       btn.disabled = false;
 
       if (error) {
-        errorEl.textContent = error.message;
+        errorEl.textContent = supabaseErrorText(error);
         return;
       }
 
@@ -262,13 +274,19 @@
       btn.textContent = 'Creating account...';
       btn.disabled = true;
 
-      const { data, error } = await supabaseClient.auth.signUp({ email, password });
+      let result;
+      try {
+        result = await supabaseClient.auth.signUp({ email, password });
+      } catch (err) {
+        result = { error: err };
+      }
+      const { data, error } = result;
 
       btn.textContent = 'Create Account';
       btn.disabled = false;
 
       if (error) {
-        errorEl.textContent = error.message;
+        errorEl.textContent = supabaseErrorText(error);
         return;
       }
 
@@ -287,6 +305,15 @@
     }
 
     async function initAuth() {
+      // Wait for the Supabase health check so an unreachable server does not
+      // trigger a token refresh loop on page load.
+      if (typeof SUPABASE_READY !== 'undefined') await SUPABASE_READY;
+      if (SUPABASE_CONFIG.reachable === false) {
+        const err = document.getElementById('loginError');
+        if (err) err.textContent = supabaseErrorText('Failed to fetch');
+        return;
+      }
+
       // 1. Check if URL hash or search params indicate password recovery
       const hash = window.location.hash || '';
       const search = window.location.search || '';

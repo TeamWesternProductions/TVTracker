@@ -22,8 +22,8 @@
 //   created_at (timestamptz, default: now())
 
 const SUPABASE_CONFIG = {
-  url: 'https://mxpcontnuqinscbesoib.supabase.co',
-  anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im14cGNvbnRudXFpbnNjYmVzb2liIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQzOTIxNjMsImV4cCI6MjA5OTk2ODE2M30.UMlhCxNBQbcNi6y2cP9JD5_fmC34KNuIIxMhnOyDl4E'
+  url: 'https://nexzthtgsuwvpmlrgjzp.supabase.co',
+  anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5leHp0aHRnc3V3dnBtbHJnanpwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ1MjAxNjQsImV4cCI6MjExMDA5NjE2NH0.h4FRUvWhIOMVXzsNaKrm0TpJH2u3oYBiY3Uib4s-xag'
 };
 
 var supabaseClient = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
